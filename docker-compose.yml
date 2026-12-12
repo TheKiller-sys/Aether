@@ -1,0 +1,96 @@
+services:
+  aethercode:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_UID: "1001"
+        APP_GID: "1001"
+    image: aethercode:2.9.3
+    container_name: aethercode
+    restart: unless-stopped
+    ports:
+      - "4000:4000" # Aether; los puertos 3001-3006 no se mapean.
+    command: ["node", "src/server.js"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - "D:/SandBox Aether:/var/data/workspace"
+      - aether_db:/app/database
+    environment:
+      LLM_PROVIDERS: '${LLM_PROVIDERS:-[{"name":"flash","provider":"deepseek","baseUrl":"https://api.deepseek.com/v1","model":"deepseek-chat","apiKeyEnv":"LLM_API_KEY","roles":["analyst","chat"],"timeoutMs":600000},{"name":"luna","provider":"openai","baseUrl":"https://api.openai.com/v1","model":"gpt-4o-mini","apiKeyEnv":"OPENAI_API_KEY","roles":["executor"],"timeoutMs":900000,"useCompletionTokens":false}]}'
+      LLM_ROLE_STRICT: "${LLM_ROLE_STRICT:-false}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      LLM_PROVIDER: "${LLM_PROVIDER:-openai}"
+      LLM_BASE_URL: "${LLM_BASE_URL:-https://api.openai.com/v1}"
+      LLM_MODEL: "${LLM_MODEL:-gpt-4o-mini}"
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+      LLM_TIMEOUT_MS: "3600000"
+      AGENT_WORKSPACE_ROOT: "/var/data/workspace"
+      AGENT_HOST_WORKSPACE_ROOT: "D:/SandBox Aether"
+      AETHER_IN_DOCKER: "1"
+      AGENT_PROJECT_PORT_START: "3001"
+      AGENT_PROJECT_PORT_END: "3006"
+      AGENT_PROBE_WRITE_ON_BOOT: "true"
+      AGENT_MIGRATE_WORKSPACE: "true"
+      AGENT_ARCHITECT_ENABLED: "true"
+      AGENT_ARCHITECT_LLM_TIMEOUT_MS: "3600000"
+      AGENT_ARCHITECT_MAX_PARTS: "10"
+      AGENT_ARCHITECT_MAX_CHARS: "80000"
+      AGENT_ARCHITECT_MIN_COMPLEXITY: "0.4"
+      AGENT_ARCHITECT_MAX_PART_RETRIES: "2"
+      AGENT_ARCHITECT_CONTINUE_ON_PART_FAILURE: "true"
+      AGENT_MAX_ITERATIONS: "20000"
+      AGENT_AUTONOMY_MAX_ITERATIONS: "20000"
+      AGENT_PERSONA_MAX_TOOL_CALL_ITERATIONS: "20000"
+      AGENT_PERSONA_MAX_TOOL_CALL_DEADLINE_MS: "0"
+      AGENT_MAX_REPLANS: "5"
+      AGENT_USE_TASK_ORCHESTRATOR: "true"
+      AGENT_FILES_PER_TASK: "2"
+      AGENT_MAX_TASKS_PER_PART: "50"
+      AGENT_MAX_TASK_RETRIES: "3"
+      AGENT_PAUSED_RUN_TTL_MS: "7200000"
+      AGENT_MAX_FILES_TO_EXPLORE: "100"
+      AGENT_CODING_EXPLORE_INDEX_WAIT_MS: "30000"
+      AGENT_REQUIRE_CONFIRMATION_FOR_WRITES: "false"
+      AGENT_SHELL_TIMEOUT_MS: "180000"
+      AGENT_MAX_SHELL_TIMEOUT_MS: "300000"
+      AGENT_AUDIT_SHELL: "true"
+      # ═══════════════════════════════════════════════════════
+      # V3.0 — Modo terminal VS Code (dev)
+      # ═══════════════════════════════════════════════════════
+      AGENT_ALLOW_ALL_BINARIES: "true"
+      AGENT_SANDBOX_STRICT: "false"
+      AGENT_RUNTIME_VERIFY_ENABLED: "true"
+      AGENT_RUNTIME_MAX_FIX_ATTEMPTS: "7"
+      AGENT_RUNTIME_BUILD_TIMEOUT_MS: "180000"
+      AGENT_RUNTIME_INSTALL_TIMEOUT_MS: "600000"
+      AGENT_RUNTIME_STARTUP_TIMEOUT_MS: "60000"
+      AGENT_RUNTIME_HTTP_TIMEOUT_MS: "15000"
+      AGENT_RUNTIME_SCREENSHOTS: "true"
+      AGENT_RUNTIME_MAX_SCREENSHOTS: "10"
+      AGENT_PERSONA_MAX_HISTORY: "20"
+      AGENT_MANIFEST_MAX_FEATURES: "200"
+      AGENT_MANIFEST_MAX_RUNS: "50"
+      NODE_ENV: "production"
+      PORT: "4000"
+      HOST: "0.0.0.0"
+      AGENT_TRUST_PROXY: "0"
+      DATABASE_PATH: "/app/database/agent.db"
+    entrypoint: ["/app/docker-entrypoint.sh"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- --timeout=3 http://localhost:4000/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  aether_workspace:
+    driver: local
+  aether_db:
+    driver: local

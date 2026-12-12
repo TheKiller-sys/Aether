@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: aethercode
+    runtime: node
+    plan: starter  # El disco requiere al menos Starter, el plan gratuito no lo soporta
+    region: oregon  # Elige la región más cercana a tus usuarios
+    buildCommand: |
+      npm install
+      npx playwright install chromium
+      npx playwright install-deps chromium
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.0
+      - key: DATABASE_PATH
+        value: /data/agent.db  # Apunta al disco persistente
+      - key: LLM_PROVIDER
+        sync: false  # Se rellena manualmente en el dashboard de Render
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+    disk:
+      name: aethercode-data
+      mountPath: /data
+      sizeGB: 1  # Ajusta según necesidades, empieza con 1GB

@@ -1,0 +1,72 @@
+/* ─── Reset & tokens ─────────────────────────────────────── */
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-5);
+  line-height: 1.5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root { font-synthesis-weight: none; }
+strong, b { font-weight: 600; }
+
+/* ─── Tipografía de controles ─────────────────────────────── */
+input,
+select,
+textarea,
+button,
+optgroup,
+option {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+option {
+  background: var(--bg-1);
+  color: var(--text);
+}
+
+/* Cifras tabulares para contadores y valores que se actualizan en vivo. */
+.thought-step-elapsed,
+.thought-step-count,
+.ops-time,
+.kv-grid dd,
+.pill-value,
+.badge,
+.page-table td,
+.ledger-row > span:last-child,
+.diagnostic-kpi-value,
+.setting-value {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+
+
+/* ─── Utility ────────────────────────────────────────────── */
+svg { display: block; }
+svg[viewBox] { width: 1em; height: 1em; }
+.toast-icon svg { width: 18px; height: 18px; }
+.thought-step-icon svg { width: 14px; height: 14px; }
+.ico { width: 16px; height: 16px; flex-shrink: 0; color: var(--text-3); }
+.ico-warn { color: var(--warning); }
+.tech-label {
+  font: 500 var(--fs-1) var(--mono);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-4);
+}

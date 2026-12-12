@@ -1,0 +1,44 @@
+{
+  "name": "aethercode",
+  "version": "2.9.3",
+  "description": "Agente autónomo de programación con arquitecto, planificador, bucle verificar-replanificar y verificación runtime (arranca el proyecto, prueba HTTP, captura screenshots). Multi-proyecto, sandbox de filesystem y shell, dashboard en vivo.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "dev": "node --watch scripts/dev/dev.mjs",
+    "test": "node --import ./tests/quiet-llm-logs.js --test",
+    "test:unit": "node --import ./tests/quiet-llm-logs.js --test tests/unit/",
+    "check:imports": "node scripts/dev/check-imports.mjs",
+    "verify": "npm run check:imports && npm run lint && npm run test:unit",
+    "test:integration": "node --import ./tests/quiet-llm-logs.js --test tests/integration/",
+    "lint": "eslint src/ --quiet",
+    "lint:full": "eslint src/",
+    "lint:strict": "eslint src/ --max-warnings=0",
+    "lint:fix": "eslint src/ --fix",
+    "playwright:install": "npx playwright install chromium",
+    "clean": "rm -rf workspace .trash node_modules/.cache"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "compression": "^1.7.4",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "playwright": "^1.48.2",
+    "sharp": "^0.34.5",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7",
+    "exif-reader": "^2.0.1"
+  },
+  "optionalDependencies": {
+    "youtube-transcript": "^1.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "@types/react": "19.3.0",
+    "eslint": "^9.18.0",
+    "typescript": "7.0.2"
+  }
+}

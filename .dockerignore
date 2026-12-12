@@ -1,0 +1,15 @@
+﻿node_modules
+node_modules.old
+.next
+dist
+build
+.git
+*.log
+.env
+.env.*
+workspace
+database
+.backup-aether
+tests
+*.md
+!README.md

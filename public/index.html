@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-density="normal" data-motion="full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07080f" />
+  <title>AetherCode · Autonomous Coding Agent</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z' fill='%238b5cf6'/%3E%3C/svg%3E" />
+  <link rel="preload" href="/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#routeMount">Saltar al contenido principal</a>
+  <div class="app-shell">
+    <nav class="rail" id="rail" aria-label="Navegación principal">
+      <a class="rail-link" href="#/home" data-view="home" aria-label="Inicio" title="Inicio">✦</a>
+      <a class="rail-link" href="#/chat" data-view="chat" aria-label="Chat" title="Chat">C</a>
+      <a class="rail-link" href="#/runs" data-view="runs" aria-label="Runs" title="Runs">R</a>
+      <a class="rail-link" href="#/projects" data-view="projects" aria-label="Proyectos" title="Proyectos">P</a>
+      <a class="rail-link" href="#/files" data-view="files" aria-label="Archivos" title="Archivos">F</a>
+      <a class="rail-link" href="#/workspace" data-view="workspace" aria-label="Workspace" title="Workspace">W</a>
+      <a class="rail-link" href="#/settings" data-view="settings" aria-label="Ajustes" title="Ajustes">A</a>
+      <a class="rail-link" href="#/work" data-view="work" aria-label="Modo Trabajo" title="Modo Trabajo">T</a>
+      <a class="rail-link" href="#/diagnostics" data-view="diagnostics" aria-label="Diagnósticos" title="Diagnósticos">D</a>
+      <span class="rail-phase" id="railPhase" aria-label="Fase actual">idle</span>
+    </nav>
+    <div class="shell-content">
+      <header class="topbar" id="topbar">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">AetherCode</div>
+            <div class="brand-sub">Autonomous Coding Agent</div>
+          </div>
+        </div>
+        <div class="topbar-context">
+          <span class="pill pill-mono"><span class="pill-label">proyecto</span><span class="pill-value" id="topProject">—</span></span>
+          <span class="pill pill-mono"><span class="pill-label">fase</span><span class="pill-value" id="topPhase">idle</span></span>
+          <span class="dot" id="topConn" title="Conexión SSE"></span>
+        </div>
+        <button class="btn btn-ghost inspector-toggle" id="inspectorToggle" type="button" aria-controls="inspector" aria-expanded="false">
+          Inspector
+        </button>
+      </header>
+      <div class="connection-banner" id="connectionBanner" role="status" aria-live="polite" hidden>
+        SSE desconectado, reintentando…
+      </div>
+      <main class="workspace" id="workspace">
+        <div class="view-host" id="viewHost">
+          <div id="routeMount" tabindex="-1"></div>
+        </div>
+      </main>
+    </div>
+    <div class="inspector-backdrop" id="inspectorBackdrop" aria-hidden="true"></div>
+    <aside class="inspector" id="inspector" aria-label="Inspector contextual">
+      <div class="inspector-heading">
+        <h2>Inspector</h2>
+        <button class="btn btn-ghost inspector-close" type="button" aria-label="Cerrar inspector">×</button>
+      </div>
+      <div class="inspector-tabs" id="inspectorTabs"></div>
+      <div class="inspector-body" id="inspectorBody"></div>
+    </aside>
+  </div>
+  <div class="overlay-host" id="overlayHost"></div>
+  <div class="command-palette" id="commandPalette" hidden>
+    <div class="modal-backdrop" data-command-close></div>
+    <section class="command-dialog" role="dialog" aria-modal="true" aria-label="Paleta de comandos">
+      <input id="commandInput" type="search" autocomplete="off" placeholder="Buscar acción…" />
+      <div id="commandResults" role="listbox"></div>
+    </section>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>
