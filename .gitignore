@@ -8,12 +8,17 @@ database/
 workspace/
 dir/
 .trash/
+.aether/
+.vscode/
 
 # Logs and diagnostic artifacts
 *.log
 *.txt
 *.zip
 *.out
+resp.json
+pruebas-pendientes.ps1
+public/assets/media/
 
 # Local backups and generated copies
 *.bak
@@ -22,3 +27,6 @@ dir/
 *.pre*
 *.backup*
 *.broken*
+*.removed-*
+docker-compose*.before-*
+docker-compose*.current-*
